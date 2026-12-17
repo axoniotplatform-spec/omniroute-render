@@ -2,6 +2,7 @@ FROM node:22-slim
 RUN npm install -g omniroute
 ENV PORT=10000
 ENV REQUIRE_API_KEY=true
-ENV NODE_OPTIONS="--max-old-space-size=384"
+ENV OMNIROUTE_HEADLESS=1
+ENV NODE_OPTIONS="--max-old-space-size=256"
 EXPOSE 10000
-CMD ["omniroute", "--port", "10000", "--no-open", "--ready-timeout", "300000"]
+CMD ["omniroute", "--port", "10000", "--headless", "--no-open", "--ready-timeout", "300000"]
